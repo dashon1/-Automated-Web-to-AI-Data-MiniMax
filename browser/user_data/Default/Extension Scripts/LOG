@@ -1,2 +1,3 @@
-2025/12/14-00:48:43.672 824 Creating DB /workspace/browser/user_data/Default/Extension Scripts since it was missing.
-2025/12/14-00:48:43.691 824 Reusing MANIFEST /workspace/browser/user_data/Default/Extension Scripts/MANIFEST-000001
+2025/12/14-05:46:23.386 96b Reusing MANIFEST /workspace/browser/user_data/Default/Extension Scripts/MANIFEST-000001
+2025/12/14-05:46:23.462 96b Recovering log #3
+2025/12/14-05:46:23.468 96b Reusing old log /workspace/browser/user_data/Default/Extension Scripts/000003.log 
