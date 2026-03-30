@@ -1,50 +1,99 @@
-# React + TypeScript + Vite
+# AI Microtech Link - Knowledge Base Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Automated Website to AI-Ready Knowledge Base Converter**
 
-Currently, two official plugins are available:
+Transform any website into clean, structured, AI-optimized knowledge bases for LLMs, semantic search, and chatbot development.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- **URL Input** - Enter single pages or full domains
+- **Automated Link Discovery** - Crawl and map all related pages with Firecrawl API
+- **Clean Markdown Extraction** - Extract clutter-free content with Parsera API
+- **LLM-Optimized Formatting** - Standardize content with OpenAI GPT-4.1-mini
+- **Cloud Storage** - Save directly to Google Drive
+- **Batch Processing** - Handle single pages or hundreds of URLs effortlessly
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## 📋 Supported Output Formats
 
-- Configure the top-level `parserOptions` property like this:
+- Markdown (.md)
+- Text (.txt)
+- JSON (.json)
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## 🎯 Perfect For
+
+- AI engineers building domain-specific training datasets
+- Data scientists running semantic search & vector database pipelines
+- Researchers collecting website archives for AI or analytics
+- Automation specialists creating chatbot-ready content libraries
+
+## 🔧 Tech Stack
+
+- React + TypeScript + Vite
+- Tailwind CSS
+- Mock API integrations (Firecrawl, Parsera, OpenAI, Google Drive)
+
+## 🚀 Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/dashon1/-Automated-Web-to-AI-Data-MiniMax.git
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   cd -Automated-Web-to-AI-Data-MiniMax
+   pnpm install
+   ```
+
+3. **Run the application:**
+   ```bash
+   pnpm dev
+   ```
+
+4. **Build for production:**
+   ```bash
+   pnpm build
+   ```
+
+## 📁 Project Structure
+
+```
+├── src/
+│   ├── components/       # React components
+│   ├── hooks/           # Custom React hooks
+│   ├── lib/             # Utility functions
+│   ├── services/        # API services
+│   ├── store/           # State management
+│   ├── App.tsx          # Main application
+│   └── main.tsx         # Entry point
+├── public/              # Static assets
+├── dist/                # Production build
+└── package.json        # Dependencies
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## 🔒 API Configuration
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+This project uses mock API integrations for demonstration. For production use, configure real API keys:
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+- **Firecrawl API** - Link discovery and crawling
+- **Parsera API** - Content extraction
+- **OpenAI API Key** - LLM formatting
+- **Google Drive API** - Cloud storage
+
+## 📄 License
+
+MIT License - See LICENSE file for details
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📞 Contact
+
+- **Company:** AI Microtech Link
+- **Website:** https://aimicrotech.com
+- **Email:** support@aimicrotech.com
+
+---
+
+**Transform Websites into AI-Ready Knowledge Bases** 🚀
