@@ -3,37 +3,37 @@
     "Coordinator": {
       "1": {
         "id": "1",
-        "content": "Set up Supabase backend infrastructure",
-        "details": "Get Supabase credentials from user and set up the backend infrastructure for the AI Knowledge Base Builder app. This will handle API key storage, job tracking, and file management.",
-        "status": "completed",
+        "content": "Create 30-page pitch deck for AI Microtech Link",
+        "details": "Design and develop a comprehensive pitch deck showcasing the AI-Powered Knowledge Base Builder app. Include market opportunity, product features, business model, competitive analysis, financial projections, and team information. Professional design with compelling visuals and data.",
+        "status": "pending",
         "priority": "high"
       },
       "2": {
         "id": "2",
-        "content": "Get API credentials from user",
-        "details": "Using mock API credentials for demonstration: Firecrawl API, Parsera API, OpenAI API Key, and Google Drive credentials will be simulated with realistic mock responses",
-        "status": "completed",
+        "content": "Write comprehensive blog post about the app",
+        "details": "Create an in-depth blog post explaining the benefits, use cases, and technical details of the AI-Powered Knowledge Base Builder. Include SEO optimization and compelling storytelling around the problem-solution narrative.",
+        "status": "pending",
         "priority": "high"
       },
       "3": {
         "id": "3",
-        "content": "Build the core web application",
-        "details": "Develop a full-stack web application with: 1) Frontend form for URL input with single page vs full domain options, 2) Backend API integration with all required services, 3) Job progress tracking, 4) File management and download, 5) Clean, modern UI matching the provided screenshots",
-        "status": "completed",
+        "content": "Design and build landing page",
+        "details": "Create a professional landing page that introduces AI Microtech Link and its capabilities, then redirects users to the actual app. Include sign-up/CTA elements, feature highlights, testimonials section, and compelling copy that converts visitors to app users.",
+        "status": "pending",
         "priority": "high"
       },
       "4": {
         "id": "4",
-        "content": "Implement core workflow logic",
-        "details": "Build the complete workflow: 1) URL validation and processing, 2) Firecrawl API integration for link discovery, 3) Parsera API integration for content extraction, 4) OpenAI GPT-4.1-mini integration for LLM-optimized formatting, 5) Google Drive upload functionality, 6) Error handling and retry logic",
-        "status": "completed",
+        "content": "Create 5 mini promotional videos",
+        "details": "Produce 5 short videos showcasing different aspects of the app: 1) Overview/Introduction, 2) Features Demo, 3) Use Cases, 4) How It Works, 5) Benefits/Success Stories. Each video should be 30-60 seconds optimized for social media.",
+        "status": "pending",
         "priority": "high"
       },
       "5": {
         "id": "5",
-        "content": "Add advanced features and optimization",
-        "details": "Implement: 1) Batch processing for multiple URLs, 2) Progress tracking with real-time updates, 3) File preview and download capabilities, 4) Job history and management, 5) Rate limiting and queue management, 6) Export options (.md, .txt, .json formats)",
-        "status": "completed",
+        "content": "Create YouTube social media content",
+        "details": "Develop YouTube-ready content including video descriptions, tags, social media posts, and promotional copy to accompany the mini videos. Include call-to-actions directing to the landing page.",
+        "status": "pending",
         "priority": "medium"
       }
     }
