@@ -6,9 +6,9 @@ ENV NODE_ENV=production
 ENV BUILD_MODE=prod
 ENV PORT=3000
 
-# Install deps (incl. dev deps needed for the Vite build).
+# Install deps (force dev deps even under NODE_ENV=production — Vite is a devDep).
 COPY package.json ./
-RUN npm install --no-audit --no-fund
+RUN npm install --include=dev --no-audit --no-fund
 
 # Build the frontend (skip pnpm-based npm scripts; run Vite directly).
 COPY . .
