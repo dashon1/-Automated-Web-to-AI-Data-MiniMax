@@ -80,9 +80,9 @@ ${name} is a leading technology company specializing in innovative solutions tha
 
 ## Contact Information
 
-- **Email:** contact@${domain}
-- **Phone:** +1-555-0123
-- **Address:** 123 Tech Street, Innovation City, IC 10001
+- **Email:** info@aimicrotechlink.com
+- **Phone:** 727-254-7198
+- **Address:** Clearwater, FL
 
 ## Recent Updates
 

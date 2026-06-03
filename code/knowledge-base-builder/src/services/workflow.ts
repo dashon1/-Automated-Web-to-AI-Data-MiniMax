@@ -1,5 +1,5 @@
-import { useStore, CrawlMode, OutputFormat } from '../store/useStore';
-import { mockFirecrawl, mockParsera, mockOpenAI, mockGoogleDrive } from './mockApi';
+import { useStore } from '../store/useStore';
+import { scrapeUrl, formatContent } from './realApi';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -30,86 +30,69 @@ export const processJob = async (jobId: string) => {
     
     updateJobStep(jobId, 'validate', { status: 'complete', message: 'URL validated successfully', progress: 100 });
     
-    // Step 2: Link Discovery (Firecrawl)
+    // Step 2 + 3: Real crawl + content extraction (Tavily, link discovery via Serper)
     updateJob(jobId, { status: 'discovering' });
-    updateJobStep(jobId, 'discover', { status: 'running', message: 'Finding related pages...', progress: 0 });
-    
-    const firecrawlResult = await mockFirecrawl(job.url, job.mode, (progress) => {
-      updateJobStep(jobId, 'discover', { progress });
-    });
-    
+    updateJobStep(jobId, 'discover', { status: 'running', message: 'Finding related pages...', progress: 30 });
+
+    const scrape = await scrapeUrl(job.url, job.mode);
+
     updateJobStep(jobId, 'discover', {
       status: 'complete',
-      message: `Found ${firecrawlResult.data.total} pages`,
+      message: `Found ${scrape.links.length} page${scrape.links.length === 1 ? '' : 's'}`,
       progress: 100,
     });
-    
-    // Step 3: Content Extraction (Parsera)
+
     updateJob(jobId, { status: 'extracting' });
-    updateJobStep(jobId, 'extract', { status: 'running', message: 'Extracting clean content...', progress: 0 });
-    
-    const parseraResult = await mockParsera(job.url, (progress) => {
-      updateJobStep(jobId, 'extract', { progress });
-    });
-    
+    updateJobStep(jobId, 'extract', { status: 'running', message: 'Extracting clean content...', progress: 50 });
+
+    const wordCount = scrape.content.split(/\s+/).filter(Boolean).length;
     updateJobStep(jobId, 'extract', {
       status: 'complete',
-      message: `Extracted ${parseraResult.data.metadata.wordCount} words`,
+      message: `Extracted ${wordCount} words`,
       progress: 100,
     });
-    
-    // Step 4: AI Processing (OpenAI)
+
+    // Step 4: Real AI processing (OpenAI)
     updateJob(jobId, { status: 'processing' });
-    updateJobStep(jobId, 'process', { status: 'running', message: 'Optimizing for LLM training...', progress: 0 });
-    
-    const openaiResult = await mockOpenAI(job.url, parseraResult.data.content, (progress) => {
-      updateJobStep(jobId, 'process', { progress });
-    });
-    
+    updateJobStep(jobId, 'process', { status: 'running', message: 'Optimizing for LLM training...', progress: 40 });
+
+    const formatted = await formatContent(job.url, scrape.content, job.format);
+
     updateJobStep(jobId, 'process', {
       status: 'complete',
       message: 'Content optimized for AI',
       progress: 100,
     });
-    
+
     // Step 5: File Generation
     updateJob(jobId, { status: 'generating' });
     updateJobStep(jobId, 'generate', { status: 'running', message: 'Creating knowledge base files...', progress: 0 });
-    
-    await delay(500);
-    updateJobStep(jobId, 'generate', { progress: 50 });
-    await delay(500);
-    
+
+    await delay(300);
     const domain = new URL(job.url).hostname.replace('www.', '');
     const fileName = `${domain.split('.')[0]}-knowledge-base.${job.format === 'markdown' ? 'md' : job.format}`;
-    
+
     updateJobStep(jobId, 'generate', {
       status: 'complete',
       message: `Generated ${fileName}`,
       progress: 100,
     });
-    
-    // Step 6: Upload (Google Drive mock)
-    updateJobStep(jobId, 'complete', { status: 'running', message: 'Preparing files for download...', progress: 0 });
-    
-    await mockGoogleDrive((progress) => {
-      updateJobStep(jobId, 'complete', { progress });
-    });
-    
+
+    // Step 6: Ready for download
     updateJobStep(jobId, 'complete', {
       status: 'complete',
       message: 'Files ready for download',
       progress: 100,
     });
-    
+
     // Final update
     updateJob(jobId, {
       status: 'complete',
       completedAt: new Date(),
       result: {
-        links: firecrawlResult.data.links,
-        content: parseraResult.data.content,
-        formattedContent: openaiResult.data.formattedContent,
+        links: scrape.links,
+        content: scrape.content,
+        formattedContent: formatted.formattedContent,
         fileName,
       },
     });
